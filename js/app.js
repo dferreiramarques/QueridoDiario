@@ -577,11 +577,62 @@ $("btn-wipe").addEventListener("click", async () => {
   await renderAuthScreen();
 });
 
+// ---------- INSTALL PROMPT ----------
+
+const INSTALL_DISMISS_KEY = "diario-install-dismissed";
+let deferredInstallPrompt = null;
+
+function isStandalone() {
+  return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+}
+
+function isIos() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+}
+
+function showInstallBanner({ nativePrompt }) {
+  if (isStandalone() || localStorage.getItem(INSTALL_DISMISS_KEY)) return;
+  $("btn-install").classList.toggle("hidden", !nativePrompt);
+  $("install-desc").textContent = nativePrompt
+    ? "Adiciona ao ecrã principal para abrir como app, mesmo offline."
+    : 'Toca em Partilhar ⬆️ e depois em "Adicionar ao Ecrã Principal".';
+  $("install-banner").classList.remove("hidden");
+}
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  showInstallBanner({ nativePrompt: true });
+});
+
+window.addEventListener("appinstalled", () => {
+  $("install-banner").classList.add("hidden");
+  localStorage.setItem(INSTALL_DISMISS_KEY, "1");
+  deferredInstallPrompt = null;
+});
+
+$("btn-install").addEventListener("click", async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  $("install-banner").classList.add("hidden");
+});
+
+$("btn-install-dismiss").addEventListener("click", () => {
+  localStorage.setItem(INSTALL_DISMISS_KEY, "1");
+  $("install-banner").classList.add("hidden");
+});
+
 // ---------- INIT ----------
 
 async function init() {
   renderMoodGrid();
   await renderAuthScreen();
+
+  if (isIos()) {
+    showInstallBanner({ nativePrompt: false });
+  }
 
   if ("serviceWorker" in navigator) {
     try {

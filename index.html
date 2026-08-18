@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Querido Diário</title>
 <meta name="description" content="O teu diário pessoal privado — texto, áudio, fotos, vídeos e emoções.">
-<meta name="theme-color" content="#7c4a3a">
+<meta name="theme-color" content="#f5c6dd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Diário">
@@ -18,10 +18,20 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<div id="install-banner" class="install-banner hidden">
+  <span class="install-emoji">✨</span>
+  <div class="install-text">
+    <strong>Instala o Diário</strong>
+    <span id="install-desc">Adiciona ao ecrã principal para abrir como app.</span>
+  </div>
+  <button type="button" id="btn-install" class="btn btn-pill btn-install-cta">Instalar</button>
+  <button type="button" id="btn-install-dismiss" class="icon-btn" aria-label="Fechar aviso de instalação">✕</button>
+</div>
+
 <!-- LOADING -->
 <section id="screen-loading" class="screen active">
   <div class="center-pane">
-    <div class="logo-mark">📔</div>
+    <div class="logo-mark"><img src="icons/icon-192.png" alt="" width="88" height="88"></div>
     <p class="muted">A abrir o diário…</p>
   </div>
 </section>
@@ -29,7 +39,7 @@
 <!-- AUTH -->
 <section id="screen-auth" class="screen">
   <div class="center-pane">
-    <div class="logo-mark">📔</div>
+    <div class="logo-mark"><img src="icons/icon-192.png" alt="" width="88" height="88"></div>
     <h1>Querido Diário</h1>
     <p class="muted" id="auth-subtitle">Cria um utilizador e password para proteger o teu diário. Ficam guardados só neste telemóvel.</p>
 
