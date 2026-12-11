@@ -10,6 +10,10 @@ As entradas ficam guardadas no teu browser (IndexedDB) e são cifradas com uma c
 
 Se esqueceres a password, as entradas não podem ser recuperadas.
 
+## Privacidade
+
+Nada do que crias é enviado para servidores: os dados ficam no teu browser. Política de privacidade: <https://queridodiario.monco.io/privacy.html>
+
 ## Licença
 
 MIT — ver [LICENSE](LICENSE).
